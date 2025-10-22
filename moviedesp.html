@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Details | CineSnob</title>
+  <style>
+    body { background: #0A1828; color: #fff; font-family: Arial, sans-serif; }
+    .container { max-width: 800px; margin: 2rem auto; background: #000000; border-radius: 8px; padding: 2rem; }
+    img { width: 200px; float: left; margin-right: 2rem; border-radius: 8px; }
+    h1 { color: #BFA181; }
+    .details { overflow: hidden; }
+    a { color: #BFA181; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="homepage.html">Back to Home</a>
+    <div id="movie-details" class="details"></div>
+  </div>
+  <script>
+    const API_KEY = '7a64af25';
+
+    // Get IMDb ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const imdbID = params.get('id');
+
+    if (imdbID) {
+      fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&i=${imdbID}&plot=full`)
+        .then(res => res.json())
+        .then(movie => {
+          if (movie.Response === "True") {
+            document.getElementById('movie-details').innerHTML = `
+              <img src="${movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/200x300?text=No+Image'}" alt="${movie.Title}">
+              <div>
+                <h1>${movie.Title} (${movie.Year})</h1>
+                <p><strong>Genre:</strong> ${movie.Genre}</p>
+                <p><strong>Director:</strong> ${movie.Director}</p>
+                <p><strong>Actors:</strong> ${movie.Actors}</p>
+                <p><strong>IMDB Rating:</strong> ${movie.imdbRating}</p>
+                <p><strong>Plot:</strong> ${movie.Plot}</p>
+                <p><strong>Runtime:</strong> ${movie.Runtime}</p>
+                <p><strong>Released:</strong> ${movie.Released}</p>
+                <p><strong>Language:</strong> ${movie.Language}</p>
+              </div>
+            `;
+          } else {
+            document.getElementById('movie-details').innerHTML = `<p>Movie not found.</p>`;
+          }
+        })
+        .catch(() => {
+          document.getElementById('movie-details').innerHTML = `<p>Error loading movie details.</p>`;
+        });
+    } else {
+      document.getElementById('movie-details').innerHTML = `<p>No movie selected.</p>`;
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movies & TV Shows by Genre | CineSnob</title>
+  <style>
+    body { background: #0A1828; color: #fff; font-family: Arial, sans-serif; margin: 0; }
+    .container { max-width: 700px; margin: 2rem auto; background:  #000000; border-radius: 8px; padding: 2rem; }
+    h1, h2, h3 { color: #BFA181; }
+    .selector { display: flex; gap: 2rem; margin-bottom: 2rem; }
+    .selector button { padding: 1rem 2rem; font-size: 1.1rem; border: none; border-radius: 5px; background: #333; color: #BFA181; cursor: pointer; }
+    .selector button.active { background: #BFA181; color: #222; }
+    .genres { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .genre-btn { background: #333; color: #fff; border: none; border-radius: 4px; padding: 0.7rem 1.5rem; cursor: pointer; }
+    .genre-btn.active { background:#BFA181; color: #222; }
+    .titles { margin-top: 2rem; }
+    .title-link { display: block; color: #BFA181; margin: 0.7rem 0; text-decoration: none; font-size: 1.1rem; }
+    .title-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Browse by Genre</h1>
+    <div class="selector">
+      <button id="moviesBtn" class="active">Movies</button>
+      <button id="tvBtn">TV Shows</button>
+    </div>
+    <div id="genres" class="genres"></div>
+    <div id="titles" class="titles"></div>
+  </div>
+
+  <script>
+   
+    const movieGenres = ["Action", "Comedy", "Drama", "Horror", "Sci-Fi"];
+    const tvGenres = ["Crime", "Documentary", "Family", "Mystery", "Reality"];
+
+    const movies = [
+      { title: "Inception", imdbID: "tt1375666", genre: "Action" },
+      { title: "The Hangover", imdbID: "tt1119646", genre: "Comedy" },
+      { title: "The Godfather", imdbID: "tt0068646", genre: "Drama" },
+      { title: "Alien", imdbID: "tt0078748", genre: "Horror" },
+      { title: "Interstellar", imdbID: "tt0816692", genre: "Sci-Fi" }
+    ];
+    const tvShows = [
+      { title: "Breaking Bad", imdbID: "tt0903747", genre: "Crime" },
+      { title: "Planet Earth", imdbID: "tt0795176", genre: "Documentary" },
+      { title: "Modern Family", imdbID: "tt1442437", genre: "Family" },
+      { title: "Sherlock", imdbID: "tt1475582", genre: "Mystery" },
+      { title: "Survivor", imdbID: "tt0239195", genre: "Reality" }
+    ];
+
+
+    const moviesBtn = document.getElementById('moviesBtn');
+    const tvBtn = document.getElementById('tvBtn');
+    const genresDiv = document.getElementById('genres');
+    const titlesDiv = document.getElementById('titles');
+
+    let currentType = 'Movies';
+    let currentGenre = null;
+
+ 
+    function renderGenres() {
+      genresDiv.innerHTML = '';
+      const genres = currentType === 'Movies' ? movieGenres : tvGenres;
+      genres.forEach(genre => {
+        const btn = document.createElement('button');
+        btn.className = 'genre-btn' + (genre === currentGenre ? ' active' : '');
+        btn.textContent = genre;
+        btn.onclick = () => {
+          currentGenre = genre;
+          renderGenres();
+          renderTitles();
+        };
+        genresDiv.appendChild(btn);
+      });
+    }
+
+    
+    function renderTitles() {
+      titlesDiv.innerHTML = '';
+      if (!currentGenre) return;
+      const data = currentType === 'Movies' ? movies : tvShows;
+      const filtered = data.filter(item => item.genre === currentGenre);
+      if (filtered.length === 0) {
+        titlesDiv.innerHTML = `<p>No ${currentType.toLowerCase()} found for this genre.</p>`;
+        return;
+      }
+      const title = document.createElement('h3');
+      title.textContent = `${currentGenre} ${currentType}`;
+      titlesDiv.appendChild(title);
+      filtered.forEach(item => {
+        const link = document.createElement('a');
+        link.className = 'title-link';
+        link.href = `movie.html?id=${item.imdbID}`;
+        link.textContent = item.title;
+        titlesDiv.appendChild(link);
+      });
+    }
+
+    
+    moviesBtn.onclick = () => {
+      currentType = 'Movies';
+      currentGenre = null;
+      moviesBtn.classList.add('active');
+      tvBtn.classList.remove('active');
+      renderGenres();
+      titlesDiv.innerHTML = '';
+    };
+    tvBtn.onclick = () => {
+      currentType = 'TV Shows';
+      currentGenre = null;
+      tvBtn.classList.add('active');
+      moviesBtn.classList.remove('active');
+      renderGenres();
+      titlesDiv.innerHTML = '';
+    };
+
+    
+    renderGenres();
+  </script>
+</body>
+</html>
+
