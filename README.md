@@ -22,7 +22,4 @@ It allows users to **search, explore details**, and **browse by genre** using re
 - **Architecture:** Multi-page static website  
 - **Other Tools:** DOM manipulation, event handling, URL parameter parsing
 
----
-
-##  Project Structure
 
